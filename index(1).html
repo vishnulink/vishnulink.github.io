@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vishnunath R, DevOps Engineer</title>
+<meta name="claude:search" content="Portfolio of Vishnunath R, a DevOps engineer working with AWS, Terraform and CI/CD. A single page with a clickable control room with a release pipeline demo, projects, work experience, skills, certification and contact links.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0f4;--card:#fff;--ink:#141a26;--muted:#5b6474;--line:#d5dae3;--acc:#2458e6;--ok:#14a36b;--sh:0 14px 30px rgba(25,35,60,.13),inset 0 1px 0 rgba(255,255,255,.7);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10141c;--card:#1a202c;--ink:#edf1f8;--muted:#9da8bb;--line:#2e3748;--acc:#7ea2ff;--ok:#4fdca0;--sh:0 14px 30px rgba(0,0,0,.4);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10141c;--card:#1a202c;--ink:#edf1f8;--muted:#9da8bb;--line:#2e3748;--acc:#7ea2ff;--ok:#4fdca0;--sh:0 14px 30px rgba(0,0,0,.4);color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(5rem + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1,h2,h3,b{font-family:"Space Grotesk",system-ui,sans-serif}a{color:var(--acc)}a:focus-visible,button:focus-visible{outline:3px solid var(--ok);outline-offset:3px}
+nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + .5rem);z-index:5;width:max-content;max-width:94%;margin:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:.2rem 1.2rem;padding:.6rem 1.3rem;background:var(--card);border-radius:1rem;box-shadow:var(--sh)}
+nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.92rem}
+main{max-width:68rem;margin:auto;padding:2.5rem 1.25rem 5rem}
+header{text-align:center}h1{font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.1;margin:0}header p{color:var(--muted);max-width:36rem;margin:.6rem auto}
+.room{position:relative;display:grid;grid-template-columns:1fr 1.7fr 1fr;grid-template-areas:"rack con cert" "rack con lights" "log con mail";gap:2.5rem 3.5rem;margin-top:2.5rem;align-items:center}
+#cables{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#cables path{fill:none;stroke:var(--line);stroke-width:2.5;transition:stroke .2s}#cables path.on{stroke:var(--ok);stroke-dasharray:8 6;animation:run .6s linear infinite}
+@keyframes run{to{stroke-dashoffset:-14}}
+.hw{position:relative;display:block;text-decoration:none;color:var(--ink);background:var(--card);border-radius:1rem;box-shadow:var(--sh);padding:1rem;transition:transform .2s}
+a.hw:hover{transform:translateY(-5px)}.hw b{display:block}.hw small{color:var(--muted)}
+.rack{grid-area:rack}.rack i{display:block;height:1.6rem;margin-bottom:.4rem;border-radius:.3rem;background:radial-gradient(circle at .8rem 50%,#4fdca0 .22rem,transparent .25rem),repeating-linear-gradient(90deg,#3a4357 0 3px,#252c3b 3px 8px)}
+.log{grid-area:log}.log i{display:block;height:.4rem;margin:.4rem 0;border-left:.4rem solid var(--acc);background:var(--line)}
+.cert-t{grid-area:cert}.seal{width:3rem;height:3rem;border-radius:50%;border:4px double var(--acc);display:grid;place-items:center;color:var(--acc);font-weight:700;margin-bottom:.4rem}
+.lights{grid-area:lights}.dots{display:flex;gap:.6rem;margin-bottom:.6rem}.dots i{width:.9rem;height:.9rem;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok)}
+.mail{grid-area:mail}
+.con{grid-area:con;background:var(--card);border-radius:1.8rem;box-shadow:var(--sh);padding:.9rem}
+.screen{background:#0c111c;color:#e8eefb;border-radius:1.1rem;padding:1.2rem;font-size:.9rem}
+.stage{display:flex;justify-content:space-between;gap:1rem;padding:.55rem .8rem;margin:.45rem 0;border-radius:.6rem;background:#182033;border:1px solid transparent;transition:.3s}.stage span{color:#9fb0cc;text-align:right}
+.stage.run{border-color:#ffc24d}.stage.done{border-color:#4fdca0;background:#12302a}
+#status{color:#4fdca0;min-height:1.6em;margin:.6rem 0 0}
+button{display:block;width:100%;margin-top:.9rem;padding:.85rem;border:0;border-radius:.9rem;background:#2458e6;color:#fff;font:600 1rem Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 5px 0 #17358c}button:active{transform:translateY(4px);box-shadow:0 1px 0 #17358c}button:disabled{opacity:.6;cursor:wait}
+section{padding-top:4rem}h2{font-size:2rem;margin:0 0 1.2rem}h3{margin:0 0 .3rem;font-size:1.1rem}ul{padding-left:1.1rem}p{margin:.4rem 0}
+.stats,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
+.card,.job,dl,.cert{background:var(--card);border-radius:1rem;box-shadow:var(--sh);padding:1.1rem 1.3rem;margin:0 0 1rem}
+.m{color:var(--muted);margin:0}.job{border-left:4px solid var(--acc)}dt{font-weight:600;margin-top:.6rem}dd{margin:.3rem 0;display:flex;flex-wrap:wrap;gap:.4rem}dd span{border:1px solid var(--line);border-radius:.5rem;padding:.1rem .7rem}
+.stats{margin-top:3.5rem}.stats p{border-left:3px solid var(--ok);padding-left:1rem}.stats b{display:block;font-size:2rem}
+@media(max-width:52rem){.room{grid-template-columns:1fr 1fr;grid-template-areas:"con con" "rack log" "cert lights" "mail mail";gap:1rem}#cables{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+:root,:root[data-theme="light"],:root[data-theme="dark"]{--bg:#0a0e1a;--card:#141b2e;--ink:#f0f4ff;--muted:#9eabc6;--line:#29344f;--acc:#7ea2ff;--ok:#4fe3a5;--sh:0 18px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.07);color-scheme:dark}
+body{background:radial-gradient(90rem 50rem at 50% 8rem,#1b2750,transparent 70%),var(--bg)}
+main{max-width:76rem}h1{font-size:clamp(2.4rem,7vw,4.6rem);letter-spacing:-.02em}
+#world{position:relative;height:38rem;margin-top:1rem}#world canvas{position:absolute;inset:0;width:100%;height:100%}
+.tag{position:absolute;transform:translate(-50%,0);white-space:nowrap;text-align:center;text-decoration:none;color:var(--ink);background:rgba(20,27,46,.88);border:1px solid var(--line);border-radius:.7rem;padding:.25rem .7rem;font-weight:600;font-size:.85rem;line-height:1.3;box-shadow:var(--sh)}
+.tag small{display:block;color:var(--muted);font-weight:400;font-size:.72rem}.tag:hover,.tag.on{border-color:var(--ok)}
+.bar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:1rem;margin-top:.5rem}.bar button{width:auto;margin:0;padding:.85rem 2.4rem}#status{margin:0;width:100%;text-align:center}
+@media(max-width:52rem){#world{height:56rem}.tag{font-size:.75rem;padding:.2rem .45rem}.tag small{display:none}}
+.lane{color:var(--muted);margin:1.4rem 0 .5rem}.arch{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:1.8rem}
+.arch li{position:relative;flex:1 1 9rem;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:.8rem;padding:.7rem .9rem}.arch span{display:block;color:var(--muted);font-size:.85rem}
+.arch li+li::before{content:"→";position:absolute;left:-1.45rem;top:.9rem;color:var(--ok)}
+.term{background:#05080f;border:1px solid var(--line);border-radius:1rem;padding:1rem 1.2rem;font-family:ui-monospace,Menlo,monospace;box-shadow:var(--sh)}
+.term pre{margin:0 0 .6rem;white-space:pre-wrap;font:inherit;font-size:.9rem;max-height:18rem;overflow:auto}.term label{display:flex;gap:.5rem;color:var(--ok)}.term input{flex:1;min-width:0;background:none;border:0;color:var(--ink);font:inherit;font-size:1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}.chips button{width:auto;margin:0;padding:.35rem .9rem;font-size:.85rem;box-shadow:none;background:var(--card);border:1px solid var(--line)}
+@media(max-width:52rem){.arch{flex-direction:column}.arch li{flex:none}.arch li+li::before{content:"↓";left:1rem;top:-1.6rem}}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<nav aria-label="Sections"><a href="#case">Case study</a><a href="#terminal">Terminal</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#certification">Certification</a></nav>
+<main>
+<header><h1>From commit to production.</h1><p>I’m Vishnunath R, a DevOps engineer and AWS Certified Solutions Architect – Associate. Ship a demo release, or click any machine to explore.</p></header>
+<div id="world">
+<a class="tag" href="#skills">Commit<small>See my skills</small></a>
+<a class="tag" href="#skills">Build<small>Containers and tools</small></a>
+<a class="tag" href="#projects">Blue<small>My projects</small></a>
+<a class="tag" href="#projects">Green<small>My projects</small></a>
+<a class="tag" href="#experience">Watch<small>My experience</small></a>
+<a class="tag" href="#certification">Certified<small>AWS SAA</small></a>
+<a class="tag" href="mailto:vishnu.reghunath1999@gmail.com">Email me<small>Send a signal</small></a>
+</div>
+<div class="bar"><button id="go">Ship a release</button><a href="https://www.linkedin.com/in/vishnunath-r" target="_blank" rel="noopener">LinkedIn profile</a><p id="status" role="status">Demo pipeline ready.</p></div>
+<div class="stats"><p><b>60%</b>less manual setup time across 4 environments</p><p><b>Under 1 hour</b>recovery time with automated backups</p><p><b>10+</b>production workloads secured on AWS</p></div>
+<section>
+<h2 id="case">Case study: Connexus</h2><p>A multi-service platform on AWS with test, staging and production environments, defined in reusable Terraform modules.</p><p class="lane">Request path</p><ol class="arch"><li><b>API Gateway</b><span>HTTP front door</span></li><li><b>ALB</b><span>Blue and green target groups</span></li><li><b>ECS Fargate</b><span>API service</span></li><li><b>PgBouncer</b><span>Connection pooling</span></li><li><b>RDS</b><span>PostgreSQL</span></li></ol><p class="lane">Background jobs</p><ol class="arch"><li><b>SQS</b><span>Job queue</span></li><li><b>ECS workers</b><span>Scale on queue depth</span></li></ol><p class="lane">Release path</p><ol class="arch"><li><b>GitHub Actions</b><span>OIDC roles</span></li><li><b>ECR</b><span>Container images</span></li><li><b>CodeDeploy</b><span>Blue/Green shift</span></li><li><b>CloudWatch</b><span>Alarms trigger rollback</span></li></ol><div class="grid" style="margin-top:1.5rem"><div class="card"><h3>Safer releases</h3><p>Blue/Green deployments with automated rollback on CloudWatch alarms.</p></div><div class="card"><h3>No long-lived keys</h3><p>Pipelines assume AWS roles through OIDC.</p></div><div class="card"><h3>Secrets kept out of code</h3><p>Secrets Manager with least-privilege IAM, so values stay out of Terraform and git.</p></div></div>
+</section>
+<section>
+<h2 id="terminal">Ask my terminal</h2>
+<div class="term"><pre id="out" role="log">Type help, or tap a command below.</pre><label>$ <input id="cmd" aria-label="Terminal command" autocomplete="off" autocapitalize="off" spellcheck="false"></label></div>
+<div class="chips"></div>
+</section>
+<section>
+<h2 id="projects">Projects</h2>
+<div class="grid"><div class="card"><h3>Connexus, a multi-service platform on AWS</h3>
+<ul>
+<li>Terraform modules for test, staging and production: VPC, ECS Fargate, ALB, RDS and SQS.</li>
+<li>Blue/Green releases with automated rollback, and workers that scale on SQS queue depth.</li>
+<li>Pipelines for multiple microservices with no long-lived AWS keys.</li>
+<li>Temporal and PgBouncer on ECS, with Grafana and OpenTelemetry for observability.</li>
+</ul>
+</div><div class="card"><h3>IHS web application</h3>
+<p>Deployed and maintained a Dockerised app on AWS EC2 with automated pipelines, auto-scaling and monitoring.</p>
+</div><div class="card"><h3>WhatsAround event management app</h3>
+<p>Ran the app on AWS EC2 with PM2, per-environment configuration and streamlined deployments.</p>
+
+</div></div>
+</section><section>
+<h2 id="experience">Experience</h2>
+<div class="timeline">
+<div class="job"><h3>Associate DevOps Engineer, Neoito Technologies</h3>
+<p class="m">2025 to present</p>
+<p>AWS platform engineering, release automation, security hardening and incident response with root cause analysis.</p>
+</div><div class="job"><h3>Project Engineer, Enzen Global Solutions</h3>
+<p class="m">2023 to 2024</p>
+<p>Technical liaison between clients and engineering teams, turning requirements into specifications and documentation.</p>
+</div><div class="job"><h3>Junior DevOps Engineer, Soften Technologies</h3>
+<p class="m">January 2022 to March 2023</p>
+<ul>
+<li>Secured AWS for more than 10 production Linux workloads and cleared all overpermissioned roles found in an audit.</li>
+<li>Cut manual setup time by 60% across 4 environments with Terraform modules.</li>
+<li>Automated backups and database recovery, with recovery in under 1 hour.</li>
+</ul>
+
+</div></div>
+</section><section>
+<h2 id="skills">Skills</h2>
+<dl>
+<dt>Cloud and infrastructure as code</dt><dd><span>AWS</span><span>Terraform</span><span>CloudFormation</span><span>Ansible</span><span>GCP</span><span>Azure</span></dd>
+<dt>CI/CD and containers</dt><dd><span>GitHub Actions</span><span>Jenkins</span><span>GitLab CI</span><span>Argo CD</span><span>Docker</span><span>ECS</span><span>EKS</span><span>Kubernetes</span></dd>
+<dt>Observability and security</dt><dd><span>Prometheus</span><span>Grafana</span><span>OpenTelemetry</span><span>CloudWatch</span><span>Trivy</span><span>SonarQube</span><span>Vault</span></dd>
+<dt>Scripting, data and systems</dt><dd><span>Python</span><span>Bash</span><span>Groovy</span><span>PostgreSQL</span><span>MySQL</span><span>MariaDB</span><span>Linux</span><span>Nginx</span><span>Apache</span><span>Git</span></dd>
+</dl>
+
+</section><section>
+<h2 id="certification">Certification and education</h2><div class="cert">
+<p><strong>AWS Certified Solutions Architect – Associate</strong>, November 2026</p>
+<p>Master of Computer Applications, Anna University, 2020 to 2022</p>
+<p>BSc Computer Science, Manonmaniam Sundaranar University, 2017 to 2020</p>
+</div></section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const W=document.getElementById('world'),tags=[...W.querySelectorAll('.tag')],go=document.getElementById('go'),msg=document.getElementById('status');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;W.prepend(R.domElement);
+const S=new THREE.Scene(),C=new THREE.OrthographicCamera(-1,1,1,-1,.1,100);
+S.add(new THREE.HemisphereLight(0xbcd0ff,0x1a1030,.75));const L=new THREE.DirectionalLight(0xffffff,.85);L.position.set(2,12,7);L.castShadow=true;L.shadow.mapSize.set(2048,2048);Object.assign(L.shadow.camera,{left:-12,right:12,top:12,bottom:-12});L.shadow.radius=4;S.add(L);
+const mat=(c,e=0)=>new THREE.MeshStandardMaterial({color:c,roughness:.42,metalness:.25,emissive:c,emissiveIntensity:e});
+function slab(w,h,d,r){const s=new THREE.Shape(),x=-w/2,y=-d/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+d-r);s.quadraticCurveTo(x+w,y+d,x+w-r,y+d);s.lineTo(x+r,y+d);s.quadraticCurveTo(x,y+d,x,y+d-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);
+const g=new THREE.ExtrudeGeometry(s,{depth:h,bevelEnabled:true,bevelSize:.05,bevelThickness:.05,bevelSegments:3});g.rotateX(-Math.PI/2);return g}
+function put(par,geo,m,x=0,y=0,z=0){const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;par.add(o);return o}
+const box=(w,h,d)=>new THREE.BoxGeometry(w,h,d),cyl=(a,b,h)=>new THREE.CylinderGeometry(a,b,h,40);
+const nodes=[],blink=[],spin=[];
+function node(col,build){const g=new THREE.Group(),m=new THREE.Group();g.add(m);put(g,slab(2.5,.3,2.5,.4),mat(0x222c48),0,0,0);put(g,slab(2.2,.05,2.2,.35),mat(col,.55),0,.33,0);put(g,slab(2.05,.07,2.05,.3),mat(0x2b3658),0,.36,0);m.position.y=.48;build(m);S.add(g);const n={g,m,col,lift:0};g.traverse(o=>o.userData.n=nodes.length);nodes.push(n)}
+const led=(m,x,y,z,c=0x4fe3a5)=>blink.push(put(m,box(.09,.09,.04),mat(c,1),x,y,z));
+node(0x7ea2ff,m=>{put(m,slab(1.5,.08,1,.1),mat(0xcfd8ea),0,0,.25);for(let i=0;i<5;i++)for(let j=0;j<3;j++)put(m,box(.18,.04,.15),mat(0x39435f),i*.24-.48,.14,j*.2+.05);
+const s=new THREE.Group();s.position.set(0,.08,-.25);s.rotation.x=-.18;m.add(s);put(s,box(1.5,.95,.07),mat(0xcfd8ea),0,.48,0);put(s,box(1.36,.82,.02),mat(0x0b1020),0,.48,.05);
+[.6,.9,.5,.75].forEach((w,i)=>put(s,box(w,.07,.02),mat([0x4fe3a5,0x7ea2ff,0xffc24d,0xb58cff][i],.9),w/2-.55,.75-i*.17,.07))});
+node(0xffc24d,m=>{[[-.45,0,.3,0xff8a4c],[.45,0,.3,0x3f8cff],[0,.62,.3,0x19b892]].forEach(([x,y,z,c])=>{put(m,box(.82,.55,.7),mat(c),x,y+.28,z);for(let i=0;i<4;i++)put(m,box(.07,.42,.04),mat(0xffffff),x-.27+i*.18,y+.28,z+.36).material.opacity=.5});
+put(m,box(.14,1.9,.14),mat(0xffc24d),-.8,.95,-.6);put(m,box(1.5,.12,.14),mat(0xffc24d),-.15,1.85,-.6);put(m,cyl(.015,.015,.45),mat(0xdfe6f5),.45,1.57,-.6);put(m,box(.25,.12,.25),mat(0xdfe6f5),.45,1.3,-.6)});
+[0x3f7bff,0x22c98a].forEach(c=>node(c,m=>{[-.45,.45].forEach(x=>{put(m,slab(.74,1.8,.9,.08),mat(0x3a466b),x,0,0);for(let i=0;i<6;i++){put(m,box(.62,.19,.04),mat(0x121829),x,.24+i*.27,.49);led(m,x-.22,.24+i*.27,.53,c);led(m,x-.08,.24+i*.27,.53,0xdfe6f5)}put(m,box(.5,.05,.6),mat(c,.8),x,1.86,0)})}));
+const bars=[];node(0xb58cff,m=>{put(m,cyl(.45,.55,.1),mat(0xcfd8ea),0,.05,0);put(m,box(.12,.5,.12),mat(0xcfd8ea),0,.35,0);put(m,box(1.9,1.2,.12),mat(0xcfd8ea),0,1.2,0);put(m,box(1.76,1.06,.02),mat(0x0b1020),0,1.2,.07);
+for(let i=0;i<9;i++)bars.push(put(m,box(.11,.6,.03),mat(i%3?0x7ea2ff:0xb58cff,.9),i*.17-.68,1,.1))});
+node(0xffd66b,m=>{put(m,cyl(.6,.7,.2),mat(0x3a466b),0,.1,0);put(m,cyl(.1,.2,.5),mat(0xffd66b),0,.45,0);const c=new THREE.Group();c.position.y=1.35;m.add(c);spin.push(c);
+put(c,cyl(.62,.62,.16),mat(0xffd66b,.2)).rotation.x=Math.PI/2;put(c,new THREE.TorusGeometry(.46,.05,12,48),mat(0xfff1c2,.4),0,0,.1);put(c,new THREE.OctahedronGeometry(.25),mat(0xffffff,.5),0,0,.14)});
+node(0xff6f91,m=>{put(m,box(1.3,.8,.12),mat(0xf0f4ff),0,.75,0);[-1,1].forEach(d=>put(m,box(.8,.07,.03),mat(0xff6f91,.5),d*.3,.92,.08).rotation.z=-d*.55);put(m,cyl(.07,.1,.4),mat(0x9eabc6),0,.2,0)});
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.ShadowMaterial({opacity:.4}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;S.add(floor);
+const P=(u,v)=>new THREE.Vector3((u+v)*.7071,0,(v-u)*.7071);
+let links=[],pkts=[],curves=[],release=0,wide;
+const orb=c=>{const o=new THREE.Mesh(new THREE.SphereGeometry(.13,20,20),new THREE.MeshBasicMaterial({color:c}));S.add(o);return o};
+function layout(){const w=W.clientWidth,h=W.clientHeight;wide=w>800;
+const pos=wide?[[-8.4,.5],[-4.2,-2.2],[.6,-4.8],[1.2,2.8],[7,-2.4],[-3.4,4.6],[7.2,4.2]]:[[-2.4,-11],[2.4,-7.8],[-2.4,-4],[2.4,-.4],[-2.4,3.6],[2.4,7.4],[-2,10.6]];
+pos.forEach(([u,v],i)=>nodes[i].g.position.copy(P(u,v)));
+links.forEach(l=>S.remove(l));links=[];curves=[];
+[[0,1],[1,2],[1,3],[2,4],[3,4],[1,5],[4,6]].forEach(([a,b])=>{const A=nodes[a].g.position.clone().setY(.18),B=nodes[b].g.position.clone().setY(.18),M=A.clone().lerp(B,.5).setY(1.1);
+const c=new THREE.QuadraticBezierCurve3(A,M,B);curves.push(c);const t=new THREE.Mesh(new THREE.TubeGeometry(c,48,.055,8),mat(0x5573c8,.45));S.add(t);links.push(t)});
+R.setSize(w,h,false);const need=wide?[10.4,5.6]:[4.1,10.8],k=Math.max(need[0]/(w/2),need[1]/(h/2));
+C.left=-w/2*k;C.right=w/2*k;C.top=h/2*k;C.bottom=-h/2*k;C.position.set(20,16.3,20);C.lookAt(0,.6,0);C.updateProjectionMatrix()}
+curves.length||layout();
+for(let i=0;i<7;i++)pkts.push(orb(0x8fd8ff));const big=orb(0x4fe3a5);big.scale.setScalar(2.2);big.visible=false;
+let t=0,hover=-1,live=3;const v=new THREE.Vector3(),ray=new THREE.Raycaster(),m2=new THREE.Vector2();
+const names=['Commit pushed','Building the image','Deploying the new version'];
+go.onclick=()=>{if(release)return;go.disabled=true;live=live===3?2:3;release=.001};
+function hit(e){const r=R.domElement.getBoundingClientRect();m2.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);ray.setFromCamera(m2,C);const h=ray.intersectObjects(nodes.map(n=>n.g),true)[0];return h?h.object.userData.n:-1}
+R.domElement.onpointermove=e=>{hover=hit(e);R.domElement.style.cursor=hover<0?'':'pointer'};R.domElement.onclick=e=>{const i=hit(e);if(i>=0)tags[i].click()};
+tags.forEach((a,i)=>{a.onmouseenter=a.onfocus=()=>hover=i;a.onmouseleave=a.onblur=()=>hover=-1});
+function frame(){t+=still?0:.016;
+if(release){release+=.008;const s=Math.min(2,Math.floor(release*3)),path=[0,live===2?1:2,live===2?3:4][s];big.visible=true;big.position.copy(curves[path].getPoint(Math.min(1,release*3-s)));msg.textContent=names[s];
+if(release>=1){release=0;big.visible=false;go.disabled=false;msg.textContent='Traffic switched to '+(live===2?'Blue':'Green')+'. Demo release complete.'}}
+const active=release?(live===3?2:3):live;
+nodes.forEach((n,i)=>{n.lift+=((hover===i?.45:0)-n.lift)*.15;n.g.position.y=n.lift+Math.sin(t*1.3+i)*.06;const dim=(i===2||i===3)&&i!==active;n.g.scale.setScalar(dim?.9:1)});
+pkts.forEach((o,i)=>o.position.copy(curves[i].getPoint((t*.35+i*.17)%1)));
+blink.forEach((o,i)=>o.material.emissiveIntensity=.35+.65*(Math.sin(t*5+i*7)>0));
+bars.forEach((o,i)=>{const k=.45+Math.abs(Math.sin(t*1.7+i*.8))*.7;o.scale.y=k;o.position.y=.75+k*.3});
+spin.forEach(o=>o.rotation.y=t*1.2);
+R.render(S,C);
+nodes.forEach((n,i)=>{v.copy(n.g.position);v.y=0;v.z+=0;v.project(C);tags[i].style.left=(v.x+1)/2*W.clientWidth+'px';tags[i].style.top=(1-v.y)/2*W.clientHeight+(wide?34:18)+'px';tags[i].classList.toggle('on',hover===i||i===active)})}
+addEventListener('resize',()=>{layout()});
+(function loop(){frame();requestAnimationFrame(loop)})();
+}catch(e){console.error(e);W.style.height='auto';go.hidden=true}
+</script>
+<script>
+const T={whoami:'Vishnunath R\nDevOps engineer, AWS Certified Solutions Architect - Associate\nKanyakumari, India',
+skills:'cloud: AWS, GCP, Azure\niac: Terraform, CloudFormation, Ansible\ncicd: GitHub Actions, Jenkins, GitLab CI, Argo CD\nobservability: Prometheus, Grafana, OpenTelemetry, CloudWatch',
+projects:'connexus/  ihs/  whatsaround/',
+experience:'2025-present  Neoito Technologies, Associate DevOps Engineer\n2023-2024     Enzen Global Solutions, Project Engineer\n2022-2023     Soften Technologies, Junior DevOps Engineer',
+contact:'vishnu.reghunath1999@gmail.com\nlinkedin.com/in/vishnunath-r'};
+T.help='Commands: '+Object.keys(T).join(', ')+', clear';
+const out=document.getElementById('out'),cmd=document.getElementById('cmd');
+function run(c){c=c.trim().toLowerCase();if(!c)return;if(c==='clear'){out.textContent='';return}out.textContent+='\n\n$ '+c+'\n'+(Object.hasOwn(T,c)?T[c]:'command not found. Type help.');out.scrollTop=out.scrollHeight}
+cmd.onkeydown=e=>{if(e.key==='Enter'){run(cmd.value);cmd.value=''}};
+Object.keys(T).forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent=k;b.onclick=()=>run(k);document.querySelector('.chips').append(b)});
+</script>
+<script>
+(()=>{const c=document.getElementById('sky'),g=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W,H,stars=[],t=0;
+function size(){const d=Math.min(devicePixelRatio,2);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;g.setTransform(d,0,0,d,0,0);
+stars=Array.from({length:Math.min(260,W*H/4500)},()=>[Math.random()*W,Math.random()*H,Math.random()*1.4+.3,Math.random()*7])}
+function planet(x,y,r,a,b,ring){const f=g.createRadialGradient(x-r*.4,y-r*.4,r*.1,x,y,r);f.addColorStop(0,a);f.addColorStop(1,b);
+g.shadowColor=a;g.shadowBlur=30;g.fillStyle=f;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.shadowBlur=0;
+if(ring){g.strokeStyle='rgba(240,215,160,.55)';g.lineWidth=4;g.beginPath();g.ellipse(x,y,r*1.8,r*.5,-.35,-.25,3.4);g.stroke()}}
+function frame(){t+=still?0:.016;g.clearRect(0,0,W,H);const sc=scrollY;
+stars.forEach(([x,y,r,o])=>{g.globalAlpha=.45+.4*Math.sin(t*2+o);g.fillStyle='#dfe8ff';g.beginPath();g.arc(x,((y-sc*r*.12)%H+H)%H,r,0,7);g.fill()});g.globalAlpha=.85;
+const k=W<700?.55:1,span=H+300,at=v=>((v-sc*.25)%span+span)%span-150;
+planet(W*.07,at(H*.3),46*k,'#ff9a76','#5a1f2a');planet(W*.93,at(H*.75),34*k,'#f3d9a4','#6b4520',true);planet(W*.88,at(H*1.2),62*k,'#6fc3ff','#14245c');
+const q=(t%6)/1.2;if(q<1){const x=W*(1.1-q*1.2),y=H*(.05+q*.45),f=g.createLinearGradient(x,y,x+140,y-52);f.addColorStop(0,'#fff');f.addColorStop(1,'transparent');g.strokeStyle=f;g.lineWidth=2;g.beginPath();g.moveTo(x,y);g.lineTo(x+140,y-52);g.stroke()}
+const u=(t*.045+sc*.0004)%1;g.save();g.translate(u*(W+200)-100,H*(.85-u*.6)+Math.sin(t*2)*8);g.rotate(Math.atan2(W*.0+H*-.6,W+200)+1.5708);g.scale(k,k);
+const tri=(col,...v)=>{g.fillStyle=col;g.beginPath();g.moveTo(v[0],v[1]);for(let i=2;i<v.length;i+=2)g.lineTo(v[i],v[i+1]);g.fill()};
+tri('#ffb020',-6,18,6,18,0,34+Math.random()*12);tri('#ff5a47',-9,4,-18,20,-9,16);tri('#ff5a47',9,4,18,20,9,16);tri('#eef2fb',-9,-10,9,-10,9,18,-9,18);tri('#ff5a47',-9,-10,0,-28,9,-10);
+g.fillStyle='#3fb7ff';g.beginPath();g.arc(0,-1,4,0,7);g.fill();g.restore();g.globalAlpha=1}
+addEventListener('resize',()=>{size();frame()});size();
+if(still){frame();addEventListener('scroll',frame)}else(function loop(){frame();requestAnimationFrame(loop)})()})();
+</script>
+</body>
+</html>
